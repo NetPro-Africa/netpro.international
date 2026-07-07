@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+  NetPro International — "Nebula" design tokens.
+  The site is theme-locked to a single dark palette. All accents derive from the
+  blue -> violet -> cyan nebula gradient; no section inverts to light.
+*/
+
+:root {
+  color-scheme: dark;
+
+  /* Raw brand tokens */
+  --bg: #07080d;
+  --surface: #0e1018;
+  --surface-elevated: #161a26;
+  --hairline: #232838;
+  --ink: #f2f4f8;
+  --ink-muted: #9aa3b2;
+
+  --accent-blue: #5b8cff;
+  --accent-violet: #a66bff;
+  --accent-cyan: #33e1d6;
+
+  --gradient-nebula: linear-gradient(
+    100deg,
+    var(--accent-blue) 0%,
+    var(--accent-violet) 52%,
+    var(--accent-cyan) 100%
+  );
+
+  /* shadcn semantic tokens (dark, derived from the palette above) */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent-blue);
+  --primary-foreground: #05060b;
+  --secondary: var(--surface-elevated);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-elevated);
+  --muted-foreground: var(--ink-muted);
+  --accent: #1b2130;
+  --accent-foreground: var(--ink);
+  --destructive: #ff5c7a;
+  --destructive-foreground: #ffffff;
+  --border: var(--hairline);
+  --input: #2a3042;
+  --ring: var(--accent-blue);
+
+  --radius: 0.9rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand color utilities: bg-accent-blue, text-accent-cyan, etc. */
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 14px);
+
+  --font-display: 'Clash Display', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --animate-accordion-down: accordion-down 0.3s ease-out;
+  --animate-accordion-up: accordion-up 0.3s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* Prevent horizontal overflow from pinned/animated sections. */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent-violet) 40%, transparent);
+    color: var(--ink);
+  }
+
+  /* Custom scrollbar to keep the dark theme cohesive. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--surface-elevated);
+    border-radius: 999px;
+    border: 2px solid var(--bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2b3346;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Reusable brand utilities */
+@utility text-gradient-nebula {
+  background: var(--gradient-nebula);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@utility bg-grid-faint {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--hairline) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--hairline) 55%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
