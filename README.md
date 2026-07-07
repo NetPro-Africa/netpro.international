@@ -30,3 +30,21 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Deploying On Vercel
+
+This project is ready to deploy on Vercel as a static Vite app.
+
+`vercel.json` configures:
+
+- the Vite framework preset
+- `npm run build` as the build command
+- `dist` as the output directory
+- a catch-all rewrite to `/index.html` so TanStack Router routes keep working on refresh and direct visits
+
+In the Vercel dashboard, import the repository and use:
+
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+If Vercel does not auto-detect the package manager, install dependencies with your preferred lockfile and redeploy.
