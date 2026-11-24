@@ -6,6 +6,10 @@ export type Product = {
   tag: string
   summary: string
   features: string[]
+  /** Designed product panel in /public (used on the Products page). */
+  image: string
+  /** Which half of `image` holds the app mockup, so we crop to it. */
+  mockupSide: 'left' | 'right'
 }
 
 export const products: Product[] = [
@@ -21,6 +25,8 @@ export const products: Product[] = [
       'Compliance tracking',
       'Built-in AI analytics & reporting',
     ],
+    image: '/home-health.png',
+    mockupSide: 'left',
   },
   {
     id: 'dolfin-qms',
@@ -34,6 +40,8 @@ export const products: Product[] = [
       'Document control',
       'Continuous improvement',
     ],
+    image: '/qms.png',
+    mockupSide: 'right',
   },
   {
     id: 'dolfin-hospice',
@@ -47,6 +55,8 @@ export const products: Product[] = [
       'Compliance workflows',
       'Family & care coordination',
     ],
+    image: '/hospice%20software.png',
+    mockupSide: 'left',
   },
   {
     id: 'dolfin-home-care',
@@ -60,5 +70,7 @@ export const products: Product[] = [
       'Billing & payroll support',
       'Secure, HIPAA-aligned data',
     ],
+    image: '/home-care.png',
+    mockupSide: 'right',
   },
 ]

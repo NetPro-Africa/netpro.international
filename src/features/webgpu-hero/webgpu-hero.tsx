@@ -6,13 +6,13 @@ import { createNebulaScene, type NebulaScene } from './nebula-scene'
 type WebGpuHeroProps = {
   /** id of the section the scroll progress is measured against. */
   triggerId: string
-  /** Particle count; the caller lowers this for the WebGL backend. */
+  /** Particle count for the lightweight canvas renderer. */
   count: number
 }
 
 /**
  * Mounts the full-viewport nebula canvas behind the hero and scrubs its
- * dispersion uniform from 0 -> 1 as the hero scrolls into the next section.
+ * dispersion from 0 -> 1 as the hero scrolls into the next section.
  * The canvas is portaled to <body> so no transformed ancestor (e.g. the
  * page-transition wrapper) can hijack its fixed positioning. Pauses rendering
  * when the hero is off-screen and cleans everything up on unmount.

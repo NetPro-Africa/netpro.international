@@ -48,3 +48,20 @@ In the Vercel dashboard, import the repository and use:
 - Output Directory: `dist`
 
 If Vercel does not auto-detect the package manager, install dependencies with your preferred lockfile and redeploy.
+
+## Deploying On cPanel
+
+This project is ready to deploy on cPanel as a static Vite app.
+
+1. Build the app locally:
+
+```sh
+npm install
+npm run build
+```
+
+2. Upload the contents of `dist` to your cPanel site root, usually `public_html`.
+
+3. Make sure `dist/.htaccess` is uploaded with the other files. It is copied from `public/.htaccess` during the Vite build and lets Apache serve client-side routes like `/services`, `/products`, and `/contact` through `index.html`.
+
+4. If the domain is hosted in a subfolder instead of the domain root, set Vite's `base` option before building so asset URLs include that subfolder.

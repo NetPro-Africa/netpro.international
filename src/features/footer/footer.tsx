@@ -51,6 +51,12 @@ export function Footer() {
               {link.label}
             </Link>
           ))}
+          <a
+            href="https://academy.netpro.africa"
+            className="w-fit text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            Netpro Academy
+          </a>
         </FooterLinkColumn>
 
         <div className="flex flex-col gap-8">
@@ -67,6 +73,12 @@ export function Footer() {
             ))}
           </FooterLinkColumn>
           <FooterLinkColumn heading="Reach us">
+            <a
+              href="https://support.netpro.africa"
+              className="w-fit text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Support website
+            </a>
             <a
               href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}
               className="w-fit text-sm text-muted-foreground transition-colors hover:text-foreground"

@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom'
 
 /**
  * Static nebula rendered with layered gradients. Used when the device has no
- * WebGL/WebGPU or when the user prefers reduced motion. No JS, no animation.
+ * canvas rendering or when the user prefers reduced motion. No JS, no animation.
  * Portaled to <body> to escape any transformed ancestor (see WebGpuHero).
  */
 export function NebulaFallback() {

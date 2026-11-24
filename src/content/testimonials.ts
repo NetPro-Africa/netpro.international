@@ -7,18 +7,18 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    name: 'John Michelle',
+    name: 'Ebuka Dike',
     quote:
-      'Working with NetPro International completely transformed our business operations. Their custom software not only streamlined our workflow but also boosted our team’s productivity by over 40%. We finally feel in control of our data and processes.',
+      'The NetPro team took time to understand what we needed before presenting their product. They explained the relevant features clearly and showed how the functionality would support our day-to-day operations.',
   },
   {
-    name: 'Sarah Johnson',
+    name: 'Sr Henrietta Okoro',
     quote:
-      'Before partnering with NetPro International, our systems were slow and unreliable. Now, everything runs smoothly, and we can focus on growing our business instead of fixing tech issues. I highly recommend them to any company that values efficiency and reliability.',
+      'Our experience with NetPro was very reassuring. Their team listened carefully to our requirements and helped us understand how the product could meet our needs without making the process complicated.',
   },
   {
-    name: 'Michael Brown',
+    name: 'Dr. Paternus Okafor',
     quote:
-      'The team at NetPro International is exceptional! They took the time to understand our unique needs and delivered a solution that was both intuitive and scalable. Their after-sales support is the best I’ve experienced in the industry.',
+      'NetPro showed a strong understanding of the specific functionality we were looking for. Their team guided us through the product with clarity and made it easy to see how it would fit our workflow.',
   },
 ]
