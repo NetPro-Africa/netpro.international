@@ -16,6 +16,21 @@ export const site = {
   brand: 'Dolfin Health Apps',
 } as const
 
+/** NetPro's Africa operations (NetPro International Limited, netpro.africa). */
+export const africa = {
+  title: 'Technology infrastructure, security & surveillance in Africa',
+  summary:
+    'Technology infrastructure, security, surveillance services and support. NetPro works with strategic partners around the world to provide a local support base for their operations in Africa.',
+  team: 'Our team of experts cuts across multiple engineering disciplines and diverse ICT domains, logistics and supply chain management.',
+  website: 'https://netpro.africa',
+  salesEmail: 'sales@netpro.africa',
+  director: {
+    name: 'Dr. Everest Okpara',
+    title: 'Director for Business Development & Transformation',
+    email: 'eokpara@netpro.africa',
+  },
+} as const
+
 export type NavLink = { label: string; to: string }
 
 export const navLinks: NavLink[] = [

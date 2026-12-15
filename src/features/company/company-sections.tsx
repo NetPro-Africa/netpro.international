@@ -3,6 +3,7 @@ import { Section, Container, SectionHeading } from '@/components/layout/section'
 import { Reveal } from '@/components/motion/scroll-reveal'
 import { Stagger } from '@/components/motion/scroll-reveal'
 import { companyStory, missionVision, stats, values } from '@/content/company'
+import { africa } from '@/content/site'
 import { teamGroups, type Member } from '@/content/team'
 
 export function Story() {
@@ -40,6 +41,29 @@ export function Story() {
                 </p>
               </div>
             ))}
+          </div>
+        </Reveal>
+
+        <Reveal className="mt-16 border-t border-border pt-10">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent-blue">
+            Our operations in Africa
+          </h3>
+          <p className="mt-6 max-w-3xl font-display text-2xl leading-snug tracking-tight text-foreground">
+            {africa.title}
+          </p>
+          <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-12">
+            <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+              {africa.summary}
+            </p>
+            <p className="text-base leading-relaxed text-muted-foreground md:text-lg">
+              {africa.team}{' '}
+              <a
+                href={africa.website}
+                className="text-foreground underline underline-offset-4 transition-colors hover:text-accent-blue"
+              >
+                Visit netpro.africa
+              </a>
+            </p>
           </div>
         </Reveal>
       </Container>

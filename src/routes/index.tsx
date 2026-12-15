@@ -6,8 +6,10 @@ import { Process } from '@/features/process/process';
 import { ProductsShowcase } from '@/features/products/products-showcase';
 import { Testimonials } from '@/features/testimonials/testimonials';
 import { createFileRoute } from '@tanstack/react-router';
+import { pageSeo, routeHead } from '@/content/seo';
 
 export const Route = createFileRoute('/')({
+  head: () => routeHead(pageSeo.home),
   component: HomePage,
 });
 

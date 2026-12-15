@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react'
 import { gsap } from '@/lib/gsap'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
+import { isHydrating, isInViewport } from '@/lib/hydration'
 
 type SetupFn = (ctx: {
   root: HTMLElement
@@ -22,7 +23,9 @@ export function useGsap<T extends HTMLElement = HTMLDivElement>(
   useLayoutEffect(() => {
     const root = ref.current
     if (!root) return
-    const ctx = gsap.context(() => setup({ root, gsap, reduced }), root)
+    // Already painted by the build's HTML: show it as is, no entrance.
+    const instant = reduced || (isHydrating() && isInViewport(root))
+    const ctx = gsap.context(() => setup({ root, gsap, reduced: instant }), root)
     return () => ctx.revert()
     // setup is intentionally excluded; callers define it inline per render.
     // eslint-disable-next-line react-hooks/exhaustive-deps

@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { pageSeo, routeHead } from '@/content/seo'
 import { PageHeader } from '@/components/layout/page-header'
 import {
   Story,
@@ -11,6 +12,7 @@ import { Testimonials } from '@/features/testimonials/testimonials'
 import { CtaBanner } from '@/features/cta/cta-banner'
 
 export const Route = createFileRoute('/company')({
+  head: () => routeHead(pageSeo.company),
   component: CompanyPage,
 })
 

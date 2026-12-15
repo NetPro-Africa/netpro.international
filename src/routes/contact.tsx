@@ -1,12 +1,19 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { EnvelopeSimpleIcon, MapPinIcon, PhoneIcon } from '@phosphor-icons/react'
+import { pageSeo, routeHead } from '@/content/seo'
+import {
+  EnvelopeSimpleIcon,
+  GlobeHemisphereEastIcon,
+  MapPinIcon,
+  PhoneIcon,
+} from '@phosphor-icons/react'
 import { PageHeader } from '@/components/layout/page-header'
 import { Section, Container } from '@/components/layout/section'
 import { Reveal } from '@/components/motion/scroll-reveal'
 import { ContactForm } from '@/features/contact/contact-form'
-import { site } from '@/content/site'
+import { africa, site } from '@/content/site'
 
 export const Route = createFileRoute('/contact')({
+  head: () => routeHead(pageSeo.contact),
   component: ContactPage,
 })
 
@@ -60,6 +67,32 @@ function ContactPage() {
                     </li>
                   ))}
                 </ul>
+              </div>
+
+              <div className="flex flex-col gap-3 border-t border-border pt-8">
+                <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.24em] text-muted-foreground">
+                  <GlobeHemisphereEastIcon className="size-4" /> Operations in Africa
+                </span>
+                <p className="text-base leading-relaxed text-muted-foreground">{africa.summary}</p>
+                <a
+                  href={`mailto:${africa.salesEmail}`}
+                  className="inline-flex min-h-11 w-fit items-center text-base text-foreground transition-colors hover:text-accent-blue"
+                >
+                  {africa.salesEmail}
+                </a>
+                <p className="text-base text-muted-foreground">Alternatively, you may wish to contact:</p>
+                <div className="flex flex-col gap-1">
+                  <span className="text-base text-foreground">{africa.director.name}</span>
+                  <span className="text-sm leading-relaxed text-muted-foreground">
+                    {africa.director.title}
+                  </span>
+                  <a
+                    href={`mailto:${africa.director.email}`}
+                    className="inline-flex min-h-11 w-fit items-center text-base text-foreground transition-colors hover:text-accent-blue"
+                  >
+                    {africa.director.email}
+                  </a>
+                </div>
               </div>
             </Reveal>
 

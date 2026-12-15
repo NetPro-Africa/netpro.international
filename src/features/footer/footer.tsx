@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRightIcon } from '@phosphor-icons/react';
-import { navLinks, site } from '@/content/site';
+import { africa, navLinks, site } from '@/content/site';
 import { products } from '@/content/products';
 import { Logo } from '../navigation/navbar';
 
@@ -77,13 +77,19 @@ export function Footer() {
               href="https://support.netpro.africa"
               className="w-fit text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
-              Support website
+              Netpro Support
             </a>
             <a
               href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}
               className="w-fit text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {site.phone}
+            </a>
+            <a
+              href={`mailto:${africa.salesEmail}`}
+              className="w-fit text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Africa: {africa.salesEmail}
             </a>
             {site.offices.map((office) => (
               <span

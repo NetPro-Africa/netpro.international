@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { gsap, ScrollTrigger, EASE_EXPO } from '@/lib/gsap'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
+import { isHydrating } from '@/lib/hydration'
 
 /**
  * Plays an entrance for each route and a nebula sweep on navigation.
@@ -22,7 +23,10 @@ export function PageTransition({ children }: { children: ReactNode }) {
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
 
-    if (reduced) {
+    // The build's HTML is already on screen: don't fade it out and back in.
+    const hydrated = isFirst && isHydrating()
+
+    if (reduced || hydrated) {
       ScrollTrigger.refresh()
       return
     }

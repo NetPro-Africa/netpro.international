@@ -1,9 +1,11 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { pageSeo, routeHead } from '@/content/seo'
 import { PageHeader } from '@/components/layout/page-header'
 import { Culture, Benefits, OpenRoles } from '@/features/careers/careers-sections'
 import { CtaBanner } from '@/features/cta/cta-banner'
 
 export const Route = createFileRoute('/career')({
+  head: () => routeHead(pageSeo.career),
   component: CareerPage,
 })
 
